@@ -616,8 +616,22 @@ recalculateEnergy();
 showCategory(activeCategory);
 
 if ("serviceWorker" in navigator) {
+  const hadServiceWorkerController = Boolean(navigator.serviceWorker.controller);
+  let reloadingForServiceWorkerUpdate = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadServiceWorkerController || reloadingForServiceWorkerUpdate) return;
+    reloadingForServiceWorkerUpdate = true;
+    window.location.reload();
+  });
+
   window.addEventListener("load", async () => {
-    try { await navigator.serviceWorker.register("./service-worker.js"); }
+    try {
+      const registration = await navigator.serviceWorker.register("./service-worker.js", {
+        scope: "./",
+        updateViaCache: "none"
+      });
+      await registration.update();
+    }
     catch (error) { console.error("Service Workerの登録に失敗しました。", error); }
   });
 }
