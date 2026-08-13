@@ -1,4 +1,4 @@
-const CACHE_NAME = "diabetes-calculator-v29";
+const CACHE_NAME = "diabetes-calculator-v30";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -29,18 +29,16 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) return cachedResponse;
-
-      return fetch(event.request).then((networkResponse) => {
+    fetch(event.request)
+      .then(async (networkResponse) => {
         if (!networkResponse || networkResponse.status !== 200 || networkResponse.type === "opaque") {
           return networkResponse;
         }
 
-        const responseToCache = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache));
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(event.request, networkResponse.clone());
         return networkResponse;
-      });
-    })
+      })
+      .catch(() => caches.match(event.request))
   );
 });
