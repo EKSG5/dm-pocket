@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#236a9e">
+    <meta name="description" content="糖尿病外来で使うインスリン処方計算ツール">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="stylesheet" href="./styles.css">
+    <title>DM Pocket</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">DM Pocket</p>
+          <div class="category-selector" data-tool-section="prescription">
+            <button type="button" id="category-button" aria-haspopup="true" aria-expanded="false"><span id="category-label">処方計算</span><span aria-hidden="true">▼</span></button>
+            <div class="category-menu" id="category-menu" hidden>
+              <button type="button" class="selected" data-category="prescription" aria-current="true">処方計算</button>
+              <button type="button" data-category="energy">指示エネルギー計算</button>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="menu-button" id="menu-button" aria-label="メニューを開く" aria-expanded="false">⋮</button>
+          <div class="app-menu" id="app-menu" hidden>
+            <button type="button" id="open-readme">使用上の注意</button>
+            <button type="button" id="open-settings">設定</button>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tool-tabs" id="tool-tabs" role="tablist" aria-label="処方計算の種類">
+        <button type="button" class="selected" role="tab" data-tool-tab="insulin" aria-selected="true">インスリン</button>
+        <button type="button" role="tab" data-tool-tab="glucose" aria-selected="false">血糖測定</button>
+      </nav>
+
+      <section class="days-section" aria-labelledby="days-label">
+          <h2 id="days-label">処方日数</h2>
+          <div class="choice-row days-choice" data-choice="days" role="group" aria-label="処方日数">
+            <button type="button" data-value="7">7</button>
+            <button type="button" data-value="14">14</button>
+            <button type="button" data-value="21">21</button>
+            <button type="button" class="frequent" data-value="28">28</button>
+            <button type="button" data-value="35">35</button>
+            <button type="button" data-value="42">42</button>
+            <button type="button" data-value="49">49</button>
+            <button type="button" class="frequent selected" data-value="56" aria-pressed="true">56</button>
+            <button type="button" data-value="63">63</button>
+            <button type="button" data-value="70">70</button>
+            <button type="button" data-value="77">77</button>
+            <button type="button" class="frequent" data-value="84">84</button>
+            <button type="button" data-value="91">91</button>
+          </div>
+      </section>
+
+      <main id="calculator-view" data-tool-view="insulin">
+        <div class="insulin-list">
+          <section class="insulin-card" data-insulin="1" aria-labelledby="insulin-1-label">
+            <div class="card-header">
+              <h2 id="insulin-1-label">インスリン①</h2>
+              <div class="capacity-control"><div class="choice-row" data-choice="capacity" role="group" aria-label="インスリン① 1本あたりの単位数"><button type="button" class="selected" data-value="300" aria-pressed="true">300</button><button type="button" data-value="450">450</button></div><span>単位/本（空打ち<span data-prime-display>2</span>単位）</span></div>
+            </div>
+
+            <fieldset>
+              <legend>投与単位</legend>
+              <div class="dose-grid">
+                <label>朝<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="morning" aria-label="インスリン① 朝の投与単位"></label>
+                <label>昼<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="noon" aria-label="インスリン① 昼の投与単位"></label>
+                <label>夕<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="evening" aria-label="インスリン① 夕の投与単位"></label>
+                <label>寝る前<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="bedtime" aria-label="インスリン① 寝る前の投与単位"></label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="insulin-card" data-insulin="2" aria-labelledby="insulin-2-label">
+            <div class="card-header">
+              <h2 id="insulin-2-label">インスリン②</h2>
+              <div class="capacity-control"><div class="choice-row" data-choice="capacity" role="group" aria-label="インスリン② 1本あたりの単位数"><button type="button" class="selected" data-value="300" aria-pressed="true">300</button><button type="button" data-value="450">450</button></div><span>単位/本（空打ち<span data-prime-display>2</span>単位）</span></div>
+            </div>
+
+            <fieldset>
+              <legend>投与単位</legend>
+              <div class="dose-grid">
+                <label>朝<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="morning" aria-label="インスリン② 朝の投与単位"></label>
+                <label>昼<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="noon" aria-label="インスリン② 昼の投与単位"></label>
+                <label>夕<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="evening" aria-label="インスリン② 夕の投与単位"></label>
+                <label>寝る前<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="bedtime" aria-label="インスリン② 寝る前の投与単位"></label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="insulin-card" data-insulin="3" aria-labelledby="insulin-3-label" hidden>
+            <div class="card-header">
+              <h2 id="insulin-3-label">インスリン③</h2>
+              <div class="capacity-control"><div class="choice-row" data-choice="capacity" role="group" aria-label="インスリン③ 1本あたりの単位数"><button type="button" class="selected" data-value="300" aria-pressed="true">300</button><button type="button" data-value="450">450</button></div><span>単位/本（空打ち<span data-prime-display>2</span>単位）</span></div>
+            </div>
+
+            <fieldset>
+              <legend>投与単位</legend>
+              <div class="dose-grid">
+                <label>朝<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="morning" aria-label="インスリン③ 朝の投与単位"></label>
+                <label>昼<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="noon" aria-label="インスリン③ 昼の投与単位"></label>
+                <label>夕<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="evening" aria-label="インスリン③ 夕の投与単位"></label>
+                <label>寝る前<input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-dose="bedtime" aria-label="インスリン③ 寝る前の投与単位"></label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="insulin-card weekly-card" data-weekly-insulin aria-labelledby="weekly-insulin-label">
+            <div class="card-header">
+              <h2 id="weekly-insulin-label">週1回インスリン</h2>
+              <div class="card-options">
+                <div class="capacity-control"><div class="choice-row" data-choice="weekly-capacity" role="group" aria-label="週1回インスリン 1本あたりの単位数"><button type="button" class="selected" data-value="300" aria-pressed="true">300</button><button type="button" data-value="700">700</button></div><span>単位/本</span></div>
+              </div>
+            </div>
+
+            <div class="weekly-controls">
+              <label class="weekly-dose-label">1回投与量
+                <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" data-weekly-dose aria-label="週1回インスリン 1回投与量">
+              </label>
+            </div>
+            <div class="prime-row fixed-prime-row"><span>空打ち</span><strong>10単位</strong></div>
+          </section>
+        </div>
+      </main>
+
+      <main class="glucose-view" id="glucose-view" data-tool-view="glucose" hidden>
+        <section class="smbg-card" aria-labelledby="smbg-title">
+          <div class="smbg-header">
+            <h2 id="smbg-title">血糖自己測定（SMBG）</h2>
+            <span>1日の測定回数</span>
+          </div>
+          <div class="choice-row smbg-frequency" data-choice="smbg-frequency" role="group" aria-label="1日の血糖測定回数">
+            <button type="button" data-value="1">1回</button>
+            <button type="button" class="selected" data-value="2" aria-pressed="true">2回</button>
+            <button type="button" data-value="3">3回</button>
+            <button type="button" data-value="4">4回</button>
+          </div>
+        </section>
+        <section class="glucose-tool-card libre-card" data-glucose-tool="libre" hidden>
+          <h2>リブレ</h2>
+          <p><span id="libre-replacement-display">14</span>日ごとに交換</p>
+        </section>
+        <section class="glucose-tool-card libre-card" data-glucose-tool="dexcom" hidden>
+          <h2>Dexcom</h2>
+          <p><span id="dexcom-replacement-display">10</span>日ごとに交換</p>
+        </section>
+      </main>
+
+      <main class="energy-view" id="energy-view" data-category-view="energy" hidden>
+        <section class="energy-card" aria-labelledby="energy-input-title">
+          <h1 id="energy-input-title">指示エネルギー計算</h1>
+
+          <fieldset class="energy-field">
+            <legend>年齢・状態</legend>
+            <div class="energy-choices age-choices" data-energy-choice="age" role="group" aria-label="年齢・状態">
+              <button type="button" class="selected" data-value="under65" aria-pressed="true">65歳未満</button>
+              <button type="button" data-value="65to74" aria-pressed="false">65～74歳</button>
+              <button type="button" data-value="75plus" aria-pressed="false">75歳以上</button>
+              <button type="button" data-value="pregnancy" aria-pressed="false">妊娠・授乳</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="energy-field compact-field" id="pregnancy-stage-field">
+            <legend><span class="energy-legend-label">妊娠・授乳期 <button type="button" class="help-button" data-help="pregnancy" aria-label="妊娠・授乳期の目安を表示">?</button></span></legend>
+            <div class="energy-choices pregnancy-choices" data-energy-choice="stage" role="group" aria-label="妊娠・授乳期">
+              <button type="button" data-value="50" aria-pressed="false" disabled>初期<small>16週未満</small></button>
+              <button type="button" data-value="250" aria-pressed="false" disabled>中期<small>16～28週未満</small></button>
+              <button type="button" data-value="450" aria-pressed="false" disabled>後期<small>28週～</small></button>
+              <button type="button" data-value="350" aria-pressed="false" disabled>授乳期</button>
+            </div>
+          </fieldset>
+
+          <div class="energy-measurements">
+            <div class="energy-measurement-row">
+              <label>身長<span class="energy-input"><input type="text" inputmode="decimal" id="energy-height" aria-label="身長" placeholder="160"><small>cm</small></span></label>
+              <div class="energy-calculated-value"><span>標準体重</span><strong id="energy-standard-weight">--</strong></div>
+            </div>
+            <div class="energy-measurement-row">
+              <label>現在体重<small>（任意）</small><span class="energy-input"><input type="text" inputmode="decimal" id="energy-current-weight" aria-label="現在体重" placeholder="65.0"><small>kg</small></span></label>
+              <div class="energy-calculated-value"><span>BMI</span><strong id="energy-current-bmi">--</strong></div>
+            </div>
+          </div>
+
+          <fieldset class="energy-field compact-field">
+            <legend><span class="energy-legend-label">目標BMI <button type="button" class="help-button" data-help="bmi" aria-label="目標BMIの目安を表示">?</button></span></legend>
+            <div class="energy-choices four-choices" data-energy-choice="bmi" role="group" aria-label="目標BMI">
+              <button type="button" class="selected" data-value="22" aria-pressed="true">22</button>
+              <button type="button" data-value="23" aria-pressed="false">23</button>
+              <button type="button" data-value="24" aria-pressed="false">24</button>
+              <button type="button" data-value="25" aria-pressed="false">25</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="energy-field compact-field" id="standard-factor-field">
+            <legend><span class="energy-legend-label">エネルギー係数 <button type="button" class="help-button" data-help="factor" aria-label="エネルギー係数の目安を表示">?</button></span></legend>
+            <div class="energy-choices four-choices" data-energy-choice="factor" role="group" aria-label="エネルギー係数">
+              <button type="button" data-value="25" aria-pressed="false">25</button>
+              <button type="button" class="selected" data-value="30" aria-pressed="true">30</button>
+              <button type="button" data-value="35" aria-pressed="false">35</button>
+              <button type="button" data-value="other" aria-pressed="false">その他</button>
+            </div>
+            <label class="custom-factor" id="custom-factor-row" hidden><span>その他</span><span class="energy-input"><input type="text" inputmode="numeric" pattern="[0-9]*" id="energy-custom-factor" aria-label="その他のエネルギー係数"><small>kcal/kg</small></span></label>
+          </fieldset>
+        </section>
+
+        <section class="energy-result-card" id="energy-result-bar" aria-labelledby="energy-result-title" aria-live="polite">
+          <div class="energy-result-heading"><h2 id="energy-result-title">指示エネルギー量</h2><button type="button" id="reset-energy-button">リセット</button></div>
+          <strong class="energy-total"><span id="energy-total">--</span><small>kcal/日</small></strong>
+          <div class="energy-result-auxiliary">
+            <p id="energy-pregnancy-detail" aria-hidden="true"></p>
+            <p class="energy-pregnancy-note" id="energy-pregnancy-note" aria-hidden="true">※妊娠前肥満の場合は付加エネルギー量なし</p>
+          </div>
+        </section>
+      </main>
+
+      <div class="help-modal" id="energy-help-modal" hidden>
+        <button type="button" class="help-backdrop" data-close-help aria-label="説明を閉じる"></button>
+        <section class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+          <div class="help-dialog-heading"><h2 id="help-modal-title"></h2><button type="button" class="help-close" data-close-help aria-label="説明を閉じる">×</button></div>
+
+          <div class="help-panel" data-help-panel="bmi" data-title="目標BMIの目安" hidden>
+            <dl class="help-guide-list">
+              <div><dt>65歳未満</dt><dd>22</dd></div>
+              <div><dt>65～74歳</dt><dd>22～25</dd></div>
+              <div><dt>75歳以上</dt><dd>22～25</dd></div>
+            </dl>
+            <p class="help-note">※体格、フレイル、ADL、併発症、摂食状況などを踏まえて適宜判断</p>
+          </div>
+
+          <div class="help-panel" data-help-panel="factor" data-title="エネルギー係数の目安" hidden>
+            <div class="help-factor-list">
+              <section><h3>軽い労作</h3><strong>25～30 kcal/kg標準体重</strong><p>大部分が座位の静的活動</p></section>
+              <section><h3>普通の労作</h3><strong>30～35 kcal/kg標準体重</strong><p>座位中心だが、通勤・家事・軽い運動を含む</p></section>
+              <section><h3>重い労作</h3><strong>35 kcal/kg標準体重以上</strong><p>力仕事、活発な運動習慣がある</p></section>
+            </div>
+          </div>
+
+          <div class="help-panel" data-help-panel="pregnancy" data-title="妊娠・授乳期の目安" hidden>
+            <h3 class="help-section-title">付加エネルギー量</h3>
+            <dl class="help-guide-list compact-help-list">
+              <div><dt>妊娠初期（16週未満）</dt><dd>+50 kcal/日</dd></div>
+              <div><dt>妊娠中期（16～28週未満）</dt><dd>+250 kcal/日</dd></div>
+              <div><dt>妊娠後期（28週～）</dt><dd>+450 kcal/日</dd></div>
+              <div><dt>授乳期</dt><dd>+350 kcal/日</dd></div>
+            </dl>
+            <h3 class="help-section-title">妊娠中の体重増加指導の目安</h3>
+            <dl class="help-guide-list compact-help-list">
+              <div><dt>妊娠前BMI &lt;18.5</dt><dd>12～15 kg</dd></div>
+              <div><dt>妊娠前BMI 18.5～&lt;25</dt><dd>10～13 kg</dd></div>
+              <div><dt>妊娠前BMI 25～&lt;30</dt><dd>7～10 kg</dd></div>
+              <div><dt>妊娠前BMI 30以上</dt><dd>個別対応<small>（上限5 kgまでが目安）</small></dd></div>
+            </dl>
+            <p class="help-note">個人差を考慮して指導</p>
+          </div>
+          <button type="button" class="help-close-action" data-close-help>閉じる</button>
+        </section>
+      </div>
+
+      <main class="readme-view" id="readme-view" aria-labelledby="readme-title" hidden>
+        <div class="readme-heading">
+          <h1 id="readme-title">使用上の注意</h1>
+          <button type="button" id="close-readme">戻る</button>
+        </div>
+        <article class="readme-content" id="readme-content" aria-live="polite">
+          <p>読み込み中…</p>
+        </article>
+      </main>
+
+      <section class="settings-view" id="settings-view" aria-labelledby="settings-title" hidden>
+        <div class="settings-heading">
+          <div><h2 id="settings-title">設定</h2></div>
+          <button type="button" id="close-settings">保存</button>
+        </div>
+        <div class="settings-card">
+          <h3>表示するインスリン欄</h3>
+          <label class="setting-row"><span><strong>インスリン③</strong><small>通常インスリンをもう1種類追加</small></span><input type="checkbox" id="setting-insulin-3" role="switch"></label>
+          <label class="setting-row"><span><strong>週1回インスリン</strong><small>週1回投与用の専用欄</small></span><input type="checkbox" id="setting-weekly" role="switch" checked></label>
+        </div>
+        <div class="settings-card">
+          <h3>表示する血糖測定ツール</h3>
+          <div class="cgm-setting"><label class="setting-row"><span><strong>リブレ</strong></span><input type="checkbox" id="setting-libre" role="switch"></label><label class="replacement-input"><span>交換間隔</span><input type="text" inputmode="numeric" pattern="[0-9]*" value="14" id="setting-libre-days" aria-label="リブレ交換日数"><small>日</small></label></div>
+          <div class="cgm-setting"><label class="setting-row"><span><strong>Dexcom</strong></span><input type="checkbox" id="setting-dexcom" role="switch"></label><label class="replacement-input"><span>交換間隔</span><input type="text" inputmode="numeric" pattern="[0-9]*" value="10" id="setting-dexcom-days" aria-label="Dexcom交換日数"><small>日</small></label></div>
+        </div>
+        <div class="settings-card">
+          <h3>予備本数</h3>
+          <p>使用中の各インスリンに加える本数（0以上の整数）</p>
+          <label class="reserve-input"><input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" id="setting-reserve" aria-label="予備本数"><span>本</span></label>
+        </div>
+        <div class="settings-card">
+          <h3>血糖自己測定（SMBG）</h3>
+          <div class="package-settings">
+            <label><span>測定チップ</span><span class="package-input"><input type="text" inputmode="numeric" pattern="[0-9]*" value="30" id="setting-smbg-strips" aria-label="測定チップ 1箱あたり枚数"><small>枚/箱</small></span></label>
+            <label><span>穿刺針</span><span class="package-input"><input type="text" inputmode="numeric" pattern="[0-9]*" value="30" id="setting-smbg-lancets" aria-label="穿刺針 1箱あたり本数"><small>本/箱</small></span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-bar" id="insulin-result-bar" aria-labelledby="result-label" aria-live="polite">
+        <div class="result-header">
+          <h2 id="result-label">処方結果</h2>
+          <button type="button" id="reset-button">リセット</button>
+        </div>
+        <div class="results">
+          <div class="insulin-result"><span>インスリン①</span><strong id="result-insulin-1">0<small>本</small></strong><small class="result-detail" id="detail-insulin-1">0.0本分</small></div>
+          <div class="insulin-result"><span>インスリン②</span><strong id="result-insulin-2">0<small>本</small></strong><small class="result-detail" id="detail-insulin-2">0.0本分</small></div>
+          <div class="insulin-result" id="result-group-insulin-3" hidden><span>インスリン③</span><strong id="result-insulin-3">0<small>本</small></strong><small class="result-detail" id="detail-insulin-3">0.0本分</small></div>
+          <div class="insulin-result" id="result-group-weekly"><span>週1回</span><strong id="result-weekly">0<small>本</small></strong><small class="result-detail" id="detail-weekly">0.0本分</small></div>
+          <div class="needle-result">
+            <span>注射針</span>
+            <strong id="result-needles">0箱（0袋）</strong>
+            <small id="result-needle-count">0本</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-bar" id="glucose-result-bar" aria-labelledby="glucose-result-label" aria-live="polite" hidden>
+        <div class="result-header">
+          <h2 id="glucose-result-label">処方結果</h2>
+          <button type="button" id="reset-glucose-button">リセット</button>
+        </div>
+        <div class="results glucose-fixed-results">
+          <div><span>測定チップ</span><strong id="result-smbg-strips">4<small>箱</small></strong><small class="result-detail" id="result-smbg-required">112回分</small></div>
+          <div><span>穿刺針</span><strong id="result-smbg-lancets">4<small>箱</small></strong><small class="result-detail">&nbsp;</small></div>
+          <div id="result-group-libre" hidden><span>リブレ</span><strong id="result-libre-sensors">4<small>個</small></strong><small class="result-detail">&nbsp;</small></div>
+          <div id="result-group-dexcom" hidden><span>Dexcom</span><strong id="result-dexcom-sensors">6<small>個</small></strong><small class="result-detail">&nbsp;</small></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="./calculator.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

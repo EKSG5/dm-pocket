@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DM Pocket">
+  <rect width="512" height="512" rx="112" fill="#236a9e"/>
+  <path d="M256 91c-63 82-119 145-119 227 0 66 53 119 119 119s119-53 119-119c0-82-56-145-119-227Z" fill="#fff"/>
+  <path d="M208 285h96M208 337h96M230 259v104M282 259v104" fill="none" stroke="#236a9e" stroke-width="22" stroke-linecap="round"/>
+</svg>
