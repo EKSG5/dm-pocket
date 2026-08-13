@@ -153,9 +153,8 @@
 
       <main class="energy-view" id="energy-view" data-category-view="energy" hidden>
         <section class="energy-card" aria-labelledby="energy-input-title">
-          <h1 id="energy-input-title">指示エネルギー計算</h1>
-
-          <fieldset class="energy-field">
+          <fieldset class="energy-field" aria-labelledby="energy-input-title">
+            <span id="energy-input-title" hidden>指示エネルギー計算</span>
             <legend>年齢・状態</legend>
             <div class="energy-choices age-choices" data-energy-choice="age" role="group" aria-label="年齢・状態">
               <button type="button" class="selected" data-value="under65" aria-pressed="true">65歳未満</button>
@@ -278,8 +277,8 @@
         </div>
         <div class="settings-card">
           <h3>表示するインスリン欄</h3>
-          <label class="setting-row"><span><strong>インスリン③</strong><small>通常インスリンをもう1種類追加</small></span><input type="checkbox" id="setting-insulin-3" role="switch"></label>
-          <label class="setting-row"><span><strong>週1回インスリン</strong><small>週1回投与用の専用欄</small></span><input type="checkbox" id="setting-weekly" role="switch" checked></label>
+          <label class="setting-row"><span><strong>インスリン③</strong></span><input type="checkbox" id="setting-insulin-3" role="switch"></label>
+          <label class="setting-row"><span><strong>週1回インスリン</strong></span><input type="checkbox" id="setting-weekly" role="switch" checked></label>
         </div>
         <div class="settings-card">
           <h3>表示する血糖測定ツール</h3>
