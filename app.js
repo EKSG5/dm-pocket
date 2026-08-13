@@ -115,6 +115,7 @@ function recalculate() {
   document.querySelector("#result-smbg-strips").innerHTML = `${smbgResult.stripBoxes}<small>箱</small>`;
   document.querySelector("#result-smbg-lancets").innerHTML = `${smbgResult.lancetBoxes}<small>箱</small>`;
   document.querySelector("#result-smbg-required").textContent = `${smbgResult.requiredTests}回分`;
+  document.querySelector("#result-smbg-lancet-count").textContent = `${smbgResult.requiredTests}本`;
   const libreSensors = InsulinCalculator.calculateLibreSensors(days, settings.libreReplacementDays);
   document.querySelector("#result-libre-sensors").innerHTML = `${libreSensors}<small>個</small>`;
   const dexcomSensors = InsulinCalculator.calculateDexcomSensors(days, settings.dexcomReplacementDays);

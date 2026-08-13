@@ -302,30 +302,30 @@
 
       <section class="result-bar" id="insulin-result-bar" aria-labelledby="result-label" aria-live="polite">
         <div class="result-header">
-          <h2 id="result-label">処方結果</h2>
+          <h2 id="result-label">計算結果</h2>
           <button type="button" id="reset-button">リセット</button>
         </div>
         <div class="results">
-          <div class="insulin-result"><span>インスリン①</span><strong id="result-insulin-1">0<small>本</small></strong><small class="result-detail" id="detail-insulin-1">0.0本分</small></div>
-          <div class="insulin-result"><span>インスリン②</span><strong id="result-insulin-2">0<small>本</small></strong><small class="result-detail" id="detail-insulin-2">0.0本分</small></div>
-          <div class="insulin-result" id="result-group-insulin-3" hidden><span>インスリン③</span><strong id="result-insulin-3">0<small>本</small></strong><small class="result-detail" id="detail-insulin-3">0.0本分</small></div>
-          <div class="insulin-result" id="result-group-weekly"><span>週1回</span><strong id="result-weekly">0<small>本</small></strong><small class="result-detail" id="detail-weekly">0.0本分</small></div>
+          <div class="insulin-result"><span>インスリン①</span><strong id="result-insulin-1">0<small>本</small></strong><small class="result-detail actual-result" id="detail-insulin-1">0.0本分</small></div>
+          <div class="insulin-result"><span>インスリン②</span><strong id="result-insulin-2">0<small>本</small></strong><small class="result-detail actual-result" id="detail-insulin-2">0.0本分</small></div>
+          <div class="insulin-result" id="result-group-insulin-3" hidden><span>インスリン③</span><strong id="result-insulin-3">0<small>本</small></strong><small class="result-detail actual-result" id="detail-insulin-3">0.0本分</small></div>
+          <div class="insulin-result" id="result-group-weekly"><span>週1回</span><strong id="result-weekly">0<small>本</small></strong><small class="result-detail actual-result" id="detail-weekly">0.0本分</small></div>
           <div class="needle-result">
             <span>注射針</span>
             <strong id="result-needles">0箱（0袋）</strong>
-            <small id="result-needle-count">0本</small>
+            <small class="actual-result" id="result-needle-count">0本</small>
           </div>
         </div>
       </section>
 
       <section class="result-bar" id="glucose-result-bar" aria-labelledby="glucose-result-label" aria-live="polite" hidden>
         <div class="result-header">
-          <h2 id="glucose-result-label">処方結果</h2>
+          <h2 id="glucose-result-label">計算結果</h2>
           <button type="button" id="reset-glucose-button">リセット</button>
         </div>
         <div class="results glucose-fixed-results">
-          <div><span>測定チップ</span><strong id="result-smbg-strips">4<small>箱</small></strong><small class="result-detail" id="result-smbg-required">112回分</small></div>
-          <div><span>穿刺針</span><strong id="result-smbg-lancets">4<small>箱</small></strong><small class="result-detail">&nbsp;</small></div>
+          <div><span>測定チップ</span><strong id="result-smbg-strips">4<small>箱</small></strong><small class="result-detail actual-result" id="result-smbg-required">112回分</small></div>
+          <div><span>穿刺針</span><strong id="result-smbg-lancets">4<small>箱</small></strong><small class="result-detail actual-result" id="result-smbg-lancet-count">112本</small></div>
           <div id="result-group-libre" hidden><span>リブレ</span><strong id="result-libre-sensors">4<small>個</small></strong><small class="result-detail">&nbsp;</small></div>
           <div id="result-group-dexcom" hidden><span>Dexcom</span><strong id="result-dexcom-sensors">6<small>個</small></strong><small class="result-detail">&nbsp;</small></div>
         </div>
