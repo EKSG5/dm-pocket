@@ -146,15 +146,28 @@ test("13. 指示エネルギー（係数25）", () => {
   });
 });
 
-test("15. エネルギー係数UIの初期値・年齢切替・妊娠時固定・リセット", () => {
+test("15. 状態UI・係数30・妊娠時固定・リセット", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const appSource = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+  const stateGroup = html.match(/data-energy-choice="state"[\s\S]*?<\/div>/)?.[0] || "";
   const factorGroup = html.match(/data-energy-choice="factor"[\s\S]*?<\/div>/)?.[0] || "";
+  const stageGroup = html.match(/data-energy-choice="stage"[\s\S]*?<\/div>/)?.[0] || "";
+  assert.match(stateGroup, /class="selected" data-value="normal" aria-pressed="true">通常/);
+  assert.match(stateGroup, /data-value="pregnancy" aria-pressed="false">妊娠・授乳期/);
+  assert.equal((stateGroup.match(/<button/g) || []).length, 2);
+  assert.doesNotMatch(stateGroup, /65歳未満|65～74歳|75歳以上/);
   assert.match(factorGroup, /class="selected" data-value="30" aria-pressed="true"/);
+  assert.equal((factorGroup.match(/<button/g) || []).length, 4);
+  assert.equal((stageGroup.match(/<button/g) || []).length, 4);
+  assert.equal((stageGroup.match(/disabled/g) || []).length, 4);
   assert.match(appSource, /if \(pregnant\) selectEnergyButton\("factor", "30"\)/);
-  assert.match(appSource, /group\.dataset\.energyChoice === "age"\) selectEnergyButton\("factor", "30"\)/);
+  assert.match(appSource, /selectedEnergyValue\("state"\) === "pregnancy"/);
+  assert.match(appSource, /group\.dataset\.energyChoice === "state"\) selectEnergyButton\("factor", "30"\)/);
   assert.match(appSource, /button\.disabled = pregnant && button\.dataset\.value !== "30"/);
+  assert.match(appSource, /stageButtons\.forEach\(\(button\) => \{ button\.disabled = !pregnant; \}\)/);
+  assert.match(appSource, /selectEnergyButton\("stage", "50"\)/);
   const resetSource = appSource.match(/function resetEnergyInputs\(\) \{[\s\S]*?\n\}/)?.[0] || "";
+  assert.match(resetSource, /selectEnergyButton\("state", "normal"\)/);
   assert.match(resetSource, /selectEnergyButton\("factor", "30"\)/);
 });
 
@@ -193,6 +206,22 @@ test("19. 結果欄の実数表示統一とSMBG穿刺針本数の描画", () => 
   });
   assert.match(styles, /\.actual-result \{[^}]*font-size: \.9rem !important/);
   assert.match(appSource, /#result-smbg-lancet-count"\)\.textContent = `\$\{smbgResult\.requiredTests\}本`/);
+});
+
+test("20. PWAの恒久的な自動更新方式", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const appSource = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+  const workerSource = fs.readFileSync(path.join(__dirname, "..", "service-worker.js"), "utf8");
+  assert.match(html, /href="\.\/styles\.css"/);
+  assert.match(html, /src="\.\/calculator\.js"/);
+  assert.match(html, /src="\.\/app\.js"/);
+  assert.doesNotMatch(html, /[?&]v=\d+/);
+  assert.match(appSource, /register\("\.\/service-worker\.js", \{\s*scope: "\.\/",\s*updateViaCache: "none"/);
+  assert.match(appSource, /await registration\.update\(\)/);
+  assert.match(appSource, /controllerchange/);
+  assert.match(workerSource, /const CACHE_NAME = "diabetes-calculator-app-shell"/);
+  assert.match(workerSource, /new Request\(event\.request, \{ cache: "no-store" \}\)/);
+  assert.match(workerSource, /key\.startsWith\(CACHE_PREFIX\) && key !== CACHE_NAME/);
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

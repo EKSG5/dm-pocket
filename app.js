@@ -256,7 +256,7 @@ function energyInputNumber(id) {
 }
 
 function recalculateEnergy() {
-  const pregnant = selectedEnergyValue("age") === "pregnancy";
+  const pregnant = selectedEnergyValue("state") === "pregnancy";
   if (pregnant) selectEnergyButton("factor", "30");
   const factorChoice = selectedEnergyValue("factor");
   const customFactorRow = document.querySelector("#custom-factor-row");
@@ -306,7 +306,7 @@ document.querySelectorAll("[data-energy-choice]").forEach((group) => {
     const button = event.target.closest("button");
     if (!button || button.disabled) return;
     selectEnergyButton(group.dataset.energyChoice, button.dataset.value);
-    if (group.dataset.energyChoice === "age") selectEnergyButton("factor", "30");
+    if (group.dataset.energyChoice === "state") selectEnergyButton("factor", "30");
     recalculateEnergy();
   });
 });
@@ -356,7 +356,7 @@ setupEnergyInput(document.querySelector("#energy-custom-factor"), true);
 
 function resetEnergyInputs() {
   if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
-  selectEnergyButton("age", "under65");
+  selectEnergyButton("state", "normal");
   selectEnergyButton("bmi", "22");
   selectEnergyButton("factor", "30");
   selectEnergyButton("stage", "50");

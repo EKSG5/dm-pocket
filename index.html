@@ -155,12 +155,10 @@
         <section class="energy-card" aria-labelledby="energy-input-title">
           <fieldset class="energy-field" aria-labelledby="energy-input-title">
             <span id="energy-input-title" hidden>指示エネルギー計算</span>
-            <legend>年齢・状態</legend>
-            <div class="energy-choices age-choices" data-energy-choice="age" role="group" aria-label="年齢・状態">
-              <button type="button" class="selected" data-value="under65" aria-pressed="true">65歳未満</button>
-              <button type="button" data-value="65to74" aria-pressed="false">65～74歳</button>
-              <button type="button" data-value="75plus" aria-pressed="false">75歳以上</button>
-              <button type="button" data-value="pregnancy" aria-pressed="false">妊娠・授乳</button>
+            <legend>状態</legend>
+            <div class="energy-choices state-choices" data-energy-choice="state" role="group" aria-label="状態">
+              <button type="button" class="selected" data-value="normal" aria-pressed="true">通常</button>
+              <button type="button" data-value="pregnancy" aria-pressed="false">妊娠・授乳期</button>
             </div>
           </fieldset>
 
